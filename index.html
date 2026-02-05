@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tintaraa - Indian Cuisine in Austin. Soft Opening Feb 6th."
+    />
+    <title>Tintaraa | Soft Opening</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Added Dancing Script for the cursive 'Soft Opening' look -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Theme Overrides based on the Banner Image */
+      :root {
+        --color-theme-purple: #2e1a47; /* Deep Royal Purple from banner */
+        --color-theme-gold: #ffd700; /* Bright Gold */
+        --color-theme-red: #d20000; /* Ribbon Red */
+        --color-theme-orange: #ff8c00; /* Logo Orange */
+      }
+
+      body {
+        background-color: var(--color-theme-purple);
+      }
+
+      .hero {
+        /* Deep Purple Gradient matching the banner */
+        background: radial-gradient(
+          circle at 70% 30%,
+          #462464 0%,
+          var(--color-theme-purple) 70%
+        );
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 40px;
+      }
+
+      .soft-opening-text {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(4rem, 15vw, 8rem);
+        color: var(--color-theme-gold);
+        line-height: 1;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transform: rotate(-3deg); /* Slight tilt like the banner vibe */
+        display: inline-block;
+      }
+
+      .hero-title {
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-tagline {
+        color: white;
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto 2.5rem;
+        line-height: 1.6;
+        opacity: 0.9;
+      }
+
+      /* Gold accents for balloons/confetti feel */
+      .gold-accent {
+        color: var(--color-theme-gold);
+      }
+
+      /* Info Grid - Transparent glass look */
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        max-width: 1000px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .info-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 1.5rem;
+        border-radius: 12px;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .info-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .info-card h3 {
+        color: var(--color-theme-gold);
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+        margin-bottom: 0.75rem;
+      }
+
+      .info-card p {
+        color: white;
+      }
+
+      /* About Section */
+      .about-section {
+        background: rgba(0, 0, 0, 0.2);
+        padding: 3rem 1.5rem;
+        text-align: center;
+        margin-top: 3rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .about-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .about-title {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        color: white;
+        margin-bottom: 1rem;
+      }
+
+      .about-title span {
+        color: var(--color-theme-orange);
+      }
+
+      .about-text {
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.8;
+        font-size: 1.1rem;
+      }
+
+      /* Red Ribbon Footer */
+      .red-ribbon-footer {
+        background: linear-gradient(
+          90deg,
+          #b00000 0%,
+          #ff0000 50%,
+          #b00000 100%
+        );
+        color: white;
+        padding: 1rem;
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.2rem;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 10;
+      }
+
+      .footer-base {
+        background: #150a25;
+        padding: 1rem;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.85rem;
+      }
+
+      .btn-gold {
+        background: linear-gradient(135deg, #ffd700 0%, #daa520 100%);
+        color: #2e1a47;
+        font-weight: 700;
+        border: none;
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+      }
+      .btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+      }
+
+      /* Logo Styles */
+      .brand-logo-hero {
+        max-width: 200px;
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+        margin-bottom: 0.5rem;
+      }
+
+      .brand-logo-small {
+        max-width: 100px;
+        height: auto;
+        margin-bottom: 0.5rem;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero-content" style="width: 100%; padding: 0 1rem">
+        <!-- Logo / Brand Area -->
+
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <div style="margin-bottom: 0.5rem">
+            <img
+              src="tintaraalogo.png"
+              alt="Tintaraa"
+              class="brand-logo-hero"
+            />
+          </div>
+
+          <!-- The Big Cursive 'Soft Opening' Title from Banner -->
+          <div class="soft-opening-text">
+            Soft
+            <span
+              style="
+                color: white;
+                font-family: &quot;Playfair Display&quot;, serif;
+                font-style: italic;
+                font-size: 0.6em;
+                text-transform: uppercase;
+                letter-spacing: 5px;
+                display: block;
+                transform: rotate(3deg);
+                margin-top: -10px;
+              "
+              >Opening</span
+            >
+          </div>
+        </div>
+
+        <!-- Banner Text -->
+        <p class="hero-tagline" style="margin-top: 1.5rem">
+          An Indian cuisine in the heart of downtown at UT Austin with classic
+          favorites, comforting dishes, and bold new flavors.
+        </p>
+
+        <!-- Info Grid -->
+        <div class="info-grid">
+          <!-- Date -->
+          <div class="info-card">
+            <h3>Event Date</h3>
+            <p style="font-size: 1.5rem; font-weight: 700">Feb 6th</p>
+            <p>Friday, 2026</p>
+          </div>
+
+          <!-- Time -->
+          <div class="info-card">
+            <h3>Time</h3>
+            <p
+              style="
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: var(--color-theme-gold);
+              "
+            >
+              2PM – 11PM
+            </p>
+            <p>Walk-ins Welcome</p>
+          </div>
+
+          <!-- Contact -->
+          <div class="info-card">
+            <h3>Contact</h3>
+            <p>
+              <a href="tel:+15129920100" style="text-decoration: none"
+                >+1 512 992 0100</a
+              >
+            </p>
+            <p>
+              <a href="tel:+15129920101" style="text-decoration: none"
+                >+1 512 992 0101</a
+              >
+            </p>
+          </div>
+        </div>
+
+        <!-- Action -->
+        <div style="margin-top: 3rem">
+          <a
+            href="https://maps.google.com/?q=2915+Guadalupe+St,+Austin,+TX+78705"
+            target="_blank"
+            class="btn btn-gold btn-primary"
+          >
+            <span>Get Directions</span>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="about-section">
+      <div class="about-content">
+        <div style="display: flex; flex-direction: column; align-items: center">
+          <div style="text-align: center">
+            <img
+              src="tintaraalogo.png"
+              alt="Tintaraa"
+              class="brand-logo-small"
+            />
+          </div>
+          <h2 class="about-title">About <span>Tintaraa</span></h2>
+        </div>
+        <p class="about-text">
+          Nestled in the bustling heart of downtown near UT Austin, Tintaraa is
+          your destination for authentic Indian cuisine. We blend the rich,
+          time-honored traditions of Indian cooking with a modern, youthful
+          energy. Whether you're craving the comforting warmth of a classic
+          curry or eager to explore bold new flavor combinations, our kitchen is
+          ready to serve. Join us for a casual lunch, a celebratory dinner, or a
+          quick bite—and experience the vibrant spirit of India right here in
+          Austin.
+        </p>
+      </div>
+    </section>
+
+    <!-- Red Ribbon Address Footer -->
+    <div class="red-ribbon-footer">📍 2915 Guadalupe St, Austin, TX 78705</div>
+
+    <!-- Base Footer -->
+    <footer class="footer-base">
+      <p>&copy; 2026 Tintaraa. All rights reserved. | www.tintaraa.com</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
